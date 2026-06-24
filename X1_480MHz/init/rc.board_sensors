@@ -1,0 +1,14 @@
+#!/bin/sh
+#
+# X1TOPX4 X1 480MHz board sensors init
+#------------------------------------------------------------------------------
+
+board_adc start
+
+# X1_480MHz has BMI088 accel/gyro on SPI4 and an SPL06 barometer on SPI1.
+bmi088 -A -R 12 -s start
+bmi088 -G -R 12 -s start
+spl06 -s start
+
+# External compass is on the GPS connector I2C2 bus.
+i2c_launcher start -b 2

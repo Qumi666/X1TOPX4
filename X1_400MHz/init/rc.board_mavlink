@@ -1,0 +1,4 @@
+#!/bin/sh
+#
+# X1TOPX4 X1 board MAVLink startup hook.
+# The default PX4 MAVLink startup is used.
